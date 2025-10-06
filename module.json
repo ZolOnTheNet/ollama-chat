@@ -1,0 +1,38 @@
+{
+  "id": "ollama-chat",
+  "title": "Ollama Chat Integration",
+  "description": "Permet d'interagir avec un serveur Ollama local via le chat de FoundryVTT",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "authors": [
+    {
+      "name": "ZolOnTheNet",
+      "email": "zol.jeux69@gmail.com"
+    }
+  ],
+  "scripts": [
+    "scripts/ollama-chat.js"
+  ],
+  "styles": [
+    "styles/ollama-chat.css"
+  ],
+  "languages": [
+    {
+      "lang": "fr",
+      "name": "Français",
+      "path": "lang/fr.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "socket": true,
+  "url": "https://github.com/votre-nom/foundry-ollama-chat",
+  "manifest": "https://github.com/votre-nom/foundry-ollama-chat/releases/latest/download/module.json",
+  "download": "https://github.com/votre-nom/foundry-ollama-chat/archive/main.zip"
+}

@@ -1,0 +1,106 @@
+/* Styles pour le module Ollama Chat */
+
+.ollama-response {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 8px 0;
+  color: white;
+  border-left: 4px solid #4facfe;
+}
+
+.ollama-response strong {
+  color: #b8e6b8;
+}
+
+.ollama-info {
+  background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 8px 0;
+  color: white;
+  border-left: 4px solid #00b894;
+}
+
+.ollama-help {
+  background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);
+  border-radius: 8px;
+  padding: 15px;
+  margin: 8px 0;
+  color: white;
+  border-left: 4px solid #00cec9;
+}
+
+.ollama-help h3 {
+  margin-top: 0;
+  color: #fff;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.ollama-help p {
+  margin: 8px 0;
+  padding-left: 10px;
+  border-left: 2px solid rgba(255,255,255,0.3);
+}
+
+.ollama-help strong {
+  color: #fdcb6e;
+  font-family: monospace;
+  background: rgba(0,0,0,0.2);
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+/* Animation pour les messages d'IA */
+.ollama-response, .ollama-info, .ollama-help {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Style pour les messages en cours de traitement */
+.ollama-processing {
+  background: #ddd;
+  color: #666;
+  font-style: italic;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border-left: 4px solid #999;
+}
+
+/* Améliorer la lisibilité du code dans les réponses */
+.ollama-response code, .ollama-info code {
+  background: rgba(255,255,255,0.2);
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+}
+
+.ollama-response pre, .ollama-info pre {
+  background: rgba(0,0,0,0.3);
+  padding: 10px;
+  border-radius: 5px;
+  overflow-x: auto;
+  margin: 8px 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .ollama-response, .ollama-info, .ollama-help {
+    padding: 10px;
+    font-size: 14px;
+  }
+  
+  .ollama-help p {
+    padding-left: 5px;
+  }
+}
