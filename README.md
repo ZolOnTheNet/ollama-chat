@@ -11,6 +11,14 @@
 <a name="english"></a>
 ## 🇬🇧 English
 
+### ⚠️ Important Disclaimer
+
+This module was created with the primary goal of enabling **GPU and NPU owners to use Ollama locally**. Unfortunately, direct browser-to-Ollama communication is not possible without a proxy due to CORS restrictions. To solve this, I provide a **Python proxy** (`ollama-proxy.py`) in the `proxy/` directory that must be downloaded and run locally. Python was chosen for its widespread availability and ease of use.
+
+I have also added support for **external AI APIs** (OpenAI, Anthropic, Mistral AI, and others), which are generally **paid services**. Please note that I have **not personally tested these external APIs** due to cost constraints. **Use them at your own risk!**
+
+The core focus and testing has been on **Ollama (local)**, which remains free, private, and fully functional.
+
 ### What is Multi-AI Chat Integration?
 
 **Multi-AI Chat Integration** is a powerful FoundryVTT v13+ module that brings the power of artificial intelligence directly into your tabletop RPG sessions. Chat with AI assistants, get instant rule clarifications, generate creative content, manage NPCs, and enhance your game master experience with intelligent automation—all from the FoundryVTT chat interface.
@@ -193,6 +201,14 @@ See [TODO.md](TODO.md) for detailed development plans:
 
 <a name="français"></a>
 ## 🇫🇷 Français
+
+### ⚠️ Avertissement Important
+
+Ce module a été créé avec l'objectif principal de permettre aux **possesseurs de cartes graphiques (GPU) et NPU d'utiliser Ollama en local**. Malheureusement, la communication directe entre le navigateur et Ollama n'est pas possible sans proxy en raison des restrictions CORS. Pour résoudre ce problème, je fournis un **proxy Python** (`ollama-proxy.py`) dans le répertoire `proxy/` qui doit être téléchargé et exécuté localement. Python a été choisi pour sa disponibilité répandue et sa facilité d'utilisation.
+
+J'ai également ajouté la prise en charge des **API IA externes** (OpenAI, Anthropic, Mistral AI, et autres), qui sont généralement des **services payants**. Veuillez noter que je n'ai **pas testé personnellement ces API externes** en raison de contraintes budgétaires. **Utilisez-les à vos risques et périls !**
+
+Le focus principal et les tests ont porté sur **Ollama (local)**, qui reste gratuit, privé et pleinement fonctionnel.
 
 ### Qu'est-ce que Multi-AI Chat Integration ?
 

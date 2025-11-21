@@ -14,6 +14,9 @@
     }
   ],
   "scripts": [
+    "scripts/rules-manager.js",
+    "scripts/rules-editor-app.js",
+    "scripts/setting.js",
     "scripts/ollama-chat.js"
   ],
   "styles": [

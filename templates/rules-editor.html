@@ -1,0 +1,101 @@
+<!-- templates/rules-editor.html -->
+<form class="rules-editor">
+  <nav class="tabs" data-group="main">
+    <a class="item" data-tab="general">General</a>
+    <a class="item" data-tab="sections">Sections</a>
+    <a class="item" data-tab="languages">Languages</a>
+    <a class="item" data-tab="import-export">Import/Export</a>
+  </nav>
+  
+  <section class="content">
+    <!-- Onglet Général -->
+    <div class="tab" data-tab="general">
+      <div class="form-group">
+        <label>System Name</label>
+        <input type="text" name="name" value="{{config.name}}">
+      </div>
+      
+      <div class="form-group">
+        <label>Default Language</label>
+        <select name="defaultLanguage">
+          {{#each config.languages}}
+            <option value="{{@key}}" {{#if (eq @key ../config.defaultLanguage)}}selected{{/if}}>
+              {{this}}
+            </option>
+          {{/each}}
+        </select>
+      </div>
+    </div>
+    
+    <!-- Onglet Sections -->
+    <div class="tab" data-tab="sections">
+      {{#each sections}}
+        <div class="section-editor" data-section-id="{{this.id}}">
+          <h3>{{lookup this.names ../currentLang}}</h3>
+          
+          <div class="form-group">
+            <label>Priority</label>
+            <input type="number" name="sections.{{this.id}}.priority" value="{{this.priority}}">
+          </div>
+          
+          <div class="form-group">
+            <label>Content ({{../currentLang}})</label>
+            <textarea name="sections.{{this.id}}.content.{{../currentLang}}" rows="5">{{lookup this.content ../currentLang}}</textarea>
+          </div>
+          
+          <div class="form-group keywords">
+            <label>Keywords ({{../currentLang}})</label>
+            <div class="keyword-list">
+              {{#each (lookup this.keywords ../currentLang)}}
+                <span class="keyword-tag">
+                  {{this}}
+                  <i class="fas fa-times delete-keyword" data-keyword="{{this}}"></i>
+                </span>
+              {{/each}}
+            </div>
+            <button type="button" class="add-keyword" data-section-id="{{this.id}}">
+              <i class="fas fa-plus"></i> Add Keyword
+            </button>
+          </div>
+          
+          <button type="button" class="delete-section" data-section-id="{{this.id}}">
+            <i class="fas fa-trash"></i> Delete Section
+          </button>
+        </div>
+      {{/each}}
+      
+      <button type="button" class="add-section">
+        <i class="fas fa-plus"></i> Add New Section
+      </button>
+    </div>
+    
+    <!-- Onglet Languages -->
+    <div class="tab" data-tab="languages">
+      <!-- Gestion des langues disponibles -->
+    </div>
+    
+    <!-- Onglet Import/Export -->
+    <div class="tab" data-tab="import-export">
+      <button type="button" class="export-config">
+        <i class="fas fa-download"></i> Export Configuration
+      </button>
+      
+      <button type="button" class="import-config">
+        <i class="fas fa-upload"></i> Import Configuration
+      </button>
+      
+      <button type="button" class="reset-template">
+        <i class="fas fa-undo"></i> Reset to Template
+      </button>
+    </div>
+  </section>
+  
+  <footer class="sheet-footer">
+    <button type="submit">
+      <i class="fas fa-save"></i> Save
+    </button>
+    <button type="button" class="close">
+      <i class="fas fa-times"></i> Close
+    </button>
+  </footer>
+</form>
