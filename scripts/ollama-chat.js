@@ -38,7 +38,80 @@ class OllamaChat {
         chatEndpoint: '/v1/chat/completions',
         modelsEndpoint: '/v1/models',
         requiresApiKey: false,
-        supportsStreaming: true
+        supportsStreaming: true,
+        supportsColonCommands: true
+      },
+      lmstudio: {
+        name: 'LM Studio',
+        baseUrl: 'http://localhost:3100',
+        chatEndpoint: '/v1/chat/completions',
+        modelsEndpoint: '/v1/models',
+        requiresApiKey: false,
+        supportsStreaming: true,
+        supportsColonCommands: false
+      },
+      localai: {
+        name: 'LocalAI',
+        baseUrl: 'http://localhost:3100',
+        chatEndpoint: '/v1/chat/completions',
+        modelsEndpoint: '/v1/models',
+        requiresApiKey: false,
+        supportsStreaming: true,
+        supportsColonCommands: false
+      },
+      vllm: {
+        name: 'vLLM',
+        baseUrl: 'http://localhost:3100',
+        chatEndpoint: '/v1/chat/completions',
+        modelsEndpoint: '/v1/models',
+        requiresApiKey: false,
+        supportsStreaming: true,
+        supportsColonCommands: false
+      },
+      textgen: {
+        name: 'Text-Generation-WebUI',
+        baseUrl: 'http://localhost:3100',
+        chatEndpoint: '/v1/chat/completions',
+        modelsEndpoint: '/v1/models',
+        requiresApiKey: false,
+        supportsStreaming: true,
+        supportsColonCommands: false
+      },
+      jan: {
+        name: 'Jan',
+        baseUrl: 'http://localhost:3100',
+        chatEndpoint: '/v1/chat/completions',
+        modelsEndpoint: '/v1/models',
+        requiresApiKey: false,
+        supportsStreaming: true,
+        supportsColonCommands: false
+      },
+      llamafile: {
+        name: 'Llamafile',
+        baseUrl: 'http://localhost:3100',
+        chatEndpoint: '/v1/chat/completions',
+        modelsEndpoint: '/v1/models',
+        requiresApiKey: false,
+        supportsStreaming: true,
+        supportsColonCommands: false
+      },
+      llamacpp: {
+        name: 'llama.cpp',
+        baseUrl: 'http://localhost:3100',
+        chatEndpoint: '/v1/chat/completions',
+        modelsEndpoint: '/v1/models',
+        requiresApiKey: false,
+        supportsStreaming: true,
+        supportsColonCommands: false
+      },
+      gpt4all: {
+        name: 'GPT4All',
+        baseUrl: 'http://localhost:3100',
+        chatEndpoint: '/v1/chat/completions',
+        modelsEndpoint: '/v1/models',
+        requiresApiKey: false,
+        supportsStreaming: true,
+        supportsColonCommands: false
       },
       openai: {
         name: 'OpenAI',
@@ -46,7 +119,8 @@ class OllamaChat {
         chatEndpoint: '/chat/completions',
         modelsEndpoint: '/models',
         requiresApiKey: true,
-        supportsStreaming: true
+        supportsStreaming: true,
+        supportsColonCommands: false
       },
       anthropic: {
         name: 'Anthropic',
@@ -54,7 +128,8 @@ class OllamaChat {
         chatEndpoint: '/messages',
         modelsEndpoint: '/models',
         requiresApiKey: true,
-        supportsStreaming: true
+        supportsStreaming: true,
+        supportsColonCommands: false
       },
       mistral: {
         name: 'Mistral AI',
@@ -62,7 +137,8 @@ class OllamaChat {
         chatEndpoint: '/chat/completions',
         modelsEndpoint: '/models',
         requiresApiKey: true,
-        supportsStreaming: true
+        supportsStreaming: true,
+        supportsColonCommands: false
       },
       custom: {
         name: 'Custom API',
@@ -70,7 +146,8 @@ class OllamaChat {
         chatEndpoint: '/v1/chat/completions',
         modelsEndpoint: '/v1/models',
         requiresApiKey: false,
-        supportsStreaming: true
+        supportsStreaming: true,
+        supportsColonCommands: false
       }
     };
   }
@@ -90,6 +167,14 @@ class OllamaChat {
       type: String,
       choices: {
         ollama: game.i18n.localize("ollama-chat.settings.aiProvider.choices.ollama"),
+        lmstudio: game.i18n.localize("ollama-chat.settings.aiProvider.choices.lmstudio"),
+        localai: game.i18n.localize("ollama-chat.settings.aiProvider.choices.localai"),
+        vllm: game.i18n.localize("ollama-chat.settings.aiProvider.choices.vllm"),
+        textgen: game.i18n.localize("ollama-chat.settings.aiProvider.choices.textgen"),
+        jan: game.i18n.localize("ollama-chat.settings.aiProvider.choices.jan"),
+        llamafile: game.i18n.localize("ollama-chat.settings.aiProvider.choices.llamafile"),
+        llamacpp: game.i18n.localize("ollama-chat.settings.aiProvider.choices.llamacpp"),
+        gpt4all: game.i18n.localize("ollama-chat.settings.aiProvider.choices.gpt4all"),
         openai: game.i18n.localize("ollama-chat.settings.aiProvider.choices.openai"),
         anthropic: game.i18n.localize("ollama-chat.settings.aiProvider.choices.anthropic"),
         mistral: game.i18n.localize("ollama-chat.settings.aiProvider.choices.mistral"),
@@ -641,8 +726,17 @@ class OllamaChat {
    */
   async handleColonCommand(command, params) {
     // Les commandes : ne sont disponibles que pour Ollama
-    if (this.aiProvider !== 'ollama') {
-      ui.notifications.warn(`Les commandes ":" ne sont disponibles qu'avec Ollama. Fournisseur actuel : ${this.apiProviders[this.aiProvider].name}`);
+    const providerConfig = this.apiProviders[this.aiProvider];
+    if (!providerConfig || !providerConfig.supportsColonCommands) {
+      const providerName = providerConfig ? providerConfig.name : this.aiProvider;
+      ChatMessage.create({
+        content: `⚠️ <strong>Commande :${command} non disponible pour ce connecteur</strong><br>
+                  Fournisseur actuel : <em>${providerName}</em><br>
+                  <small>Les commandes ":" (pull, rm, list, show, etc.) sont uniquement disponibles avec <strong>Ollama</strong>.<br>
+                  Veuillez gérer les modèles via l'interface native de ${providerName}.</small>`,
+        whisper: [game.user.id],
+        speaker: {alias: "System"}
+      });
       return;
     }
     const baseUrl = this.baseUrl.replace('/v1/chat/completions', '').replace('/api/chat', '');
