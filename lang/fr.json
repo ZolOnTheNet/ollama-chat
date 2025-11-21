@@ -3,9 +3,17 @@
     "settings": {
       "aiProvider": {
         "name": "Fournisseur d'IA",
-        "hint": "Choisissez votre fournisseur d'IA : Ollama (local), OpenAI, Claude, Mistral, ou autres",
+        "hint": "Choisissez votre fournisseur d'IA : Ollama (local), LM Studio, LocalAI, OpenAI, Claude, Mistral, ou autres",
         "choices": {
           "ollama": "Ollama (Local)",
+          "lmstudio": "LM Studio",
+          "localai": "LocalAI",
+          "vllm": "vLLM",
+          "textgen": "Text-Generation-WebUI",
+          "jan": "Jan",
+          "llamafile": "Llamafile",
+          "llamacpp": "llama.cpp",
+          "gpt4all": "GPT4All",
           "openai": "OpenAI (ChatGPT)",
           "anthropic": "Anthropic (Claude)",
           "mistral": "Mistral AI",
