@@ -1,0 +1,71 @@
+// rules/templates/daggerheart.json
+{
+  "id": "daggerheart",
+  "name": "Daggerheart",
+  "version": "1.0.0",
+  "defaultLanguage": "en",
+  
+  "languages": {
+    "en": "English",
+    "fr": "Français"
+  },
+  
+  "sections": {
+    "core": {
+      "id": "core",
+      "priority": 100,
+      "names": {
+        "en": "Core Rules",
+        "fr": "Règles de base"
+      },
+      "content": {
+        "en": "2d12 system (Hope die + Fear die)...",
+        "fr": "Système 2d12 (dé d'Espoir + dé de Peur)..."
+      },
+      "keywords": {
+        "en": ["dice", "hope", "fear", "roll", "system"],
+        "fr": ["dés", "espoir", "peur", "jet", "système"]
+      }
+    },
+    
+    "combat": {
+      "id": "combat",
+      "priority": 50,
+      "names": {
+        "en": "Combat",
+        "fr": "Combat"
+      },
+      "content": {
+        "en": "Initiative: alternating turns. 1 Action + Movement + Reaction...",
+        "fr": "Initiative: tours alternés. 1 Action + Déplacement + Réaction..."
+      },
+      "keywords": {
+        "en": ["attack", "damage", "initiative", "combat", "hit", "weapon"],
+        "fr": ["attaque", "dégâts", "initiative", "combat", "frappe", "arme"]
+      }
+    },
+    
+    "magic": {
+      "id": "magic",
+      "priority": 50,
+      "names": {
+        "en": "Magic & Spellcasting",
+        "fr": "Magie & Incantations"
+      },
+      "content": {
+        "en": "Spellcast with Domain + 2d12. Domains: Arcana, Sage...",
+        "fr": "Incantation avec Domaine + 2d12. Domaines: Arcane, Sage..."
+      },
+      "keywords": {
+        "en": ["spell", "magic", "cast", "domain", "arcana"],
+        "fr": ["sort", "magie", "incantation", "domaine", "arcane"]
+      }
+    }
+  },
+  
+  "metadata": {
+    "author": "Community",
+    "source": "Official Daggerheart Rules",
+    "lastUpdate": "2025-01-15"
+  }
+}

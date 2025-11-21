@@ -1,0 +1,121 @@
+{
+  "id": "dnd5e",
+  "name": "Dungeons & Dragons 5e",
+  "version": "1.0.0",
+  "defaultLanguage": "en",
+
+  "languages": {
+    "en": "English",
+    "fr": "Français"
+  },
+
+  "sections": {
+    "core": {
+      "id": "core",
+      "priority": 100,
+      "names": {
+        "en": "Core Rules",
+        "fr": "Règles de base"
+      },
+      "content": {
+        "en": "D&D 5e uses a d20 system. Core mechanics:\n- Ability checks: 1d20 + ability modifier + proficiency (if applicable)\n- Difficulty Classes (DC): Easy 10, Medium 15, Hard 20, Very Hard 25\n- Advantage/Disadvantage: Roll 2d20, take higher/lower\n- Ability scores: STR, DEX, CON, INT, WIS, CHA (range 1-20, modifier = (score-10)/2)\n- Proficiency bonus: increases with level (+2 at level 1-4, +3 at 5-8, +4 at 9-12, +5 at 13-16, +6 at 17-20)",
+        "fr": "D&D 5e utilise un système de d20. Mécaniques de base:\n- Tests de caractéristique: 1d20 + modificateur + bonus de maîtrise (si applicable)\n- Classes de Difficulté (DD): Facile 10, Moyen 15, Difficile 20, Très difficile 25\n- Avantage/Désavantage: Lancez 2d20, prenez le plus haut/bas\n- Caractéristiques: FOR, DEX, CON, INT, SAG, CHA (de 1 à 20, modificateur = (score-10)/2)\n- Bonus de maîtrise: augmente avec le niveau (+2 niv 1-4, +3 niv 5-8, +4 niv 9-12, +5 niv 13-16, +6 niv 17-20)"
+      },
+      "keywords": {
+        "en": ["roll", "d20", "check", "ability", "modifier", "advantage", "disadvantage", "proficiency"],
+        "fr": ["jet", "d20", "test", "caractéristique", "modificateur", "avantage", "désavantage", "maîtrise"]
+      }
+    },
+
+    "combat": {
+      "id": "combat",
+      "priority": 90,
+      "names": {
+        "en": "Combat",
+        "fr": "Combat"
+      },
+      "content": {
+        "en": "Combat mechanics:\n- Initiative: Each creature rolls 1d20 + DEX modifier\n- Actions per turn: 1 Action, 1 Bonus Action (if available), Movement (speed in feet), 1 Reaction\n- Attack rolls: 1d20 + ability modifier + proficiency bonus (if proficient)\n- Armor Class (AC): Target number to hit\n- Damage: Weapon damage dice + ability modifier\n- Critical hits: Natural 20 on attack roll = double damage dice\n- Critical misses: Natural 1 on attack roll = automatic miss\n- Opportunity attacks: Reaction when enemy leaves your reach\n- Conditions: Blinded, Charmed, Deafened, Frightened, Grappled, Incapacitated, Invisible, Paralyzed, Petrified, Poisoned, Prone, Restrained, Stunned, Unconscious",
+        "fr": "Mécaniques de combat:\n- Initiative: Chaque créature lance 1d20 + modificateur DEX\n- Actions par tour: 1 Action, 1 Action bonus (si disponible), Déplacement (vitesse en pieds), 1 Réaction\n- Jets d'attaque: 1d20 + modificateur + bonus de maîtrise (si maîtrisé)\n- Classe d'Armure (CA): Nombre à atteindre pour toucher\n- Dégâts: Dés de l'arme + modificateur de caractéristique\n- Coups critiques: 20 naturel au jet d'attaque = dégâts doublés\n- Échecs critiques: 1 naturel au jet d'attaque = échec automatique\n- Attaques d'opportunité: Réaction quand l'ennemi quitte votre allonge\n- États: Aveuglé, Charmé, Assourdi, Effrayé, Empoigné, Neutralisé, Invisible, Paralysé, Pétrifié, Empoisonné, À terre, Entravé, Étourdi, Inconscient"
+      },
+      "keywords": {
+        "en": ["combat", "attack", "damage", "initiative", "hit", "weapon", "armor", "AC", "HP", "health", "critical", "crit", "opportunity"],
+        "fr": ["combat", "attaque", "dégâts", "initiative", "toucher", "arme", "armure", "CA", "PV", "santé", "critique", "opportunité"]
+      }
+    },
+
+    "magic": {
+      "id": "magic",
+      "priority": 85,
+      "names": {
+        "en": "Magic & Spellcasting",
+        "fr": "Magie & Sorts"
+      },
+      "content": {
+        "en": "Spellcasting rules:\n- Spell attack rolls: 1d20 + spellcasting ability modifier + proficiency bonus\n- Spell save DC: 8 + spellcasting ability modifier + proficiency bonus\n- Spell slots: Limited uses per long rest, vary by class and level\n- Concentration: Some spells require concentration, broken by damage (CON save DC 10 or half damage taken, whichever is higher), casting another concentration spell, or being incapacitated\n- Cantrips: 0-level spells, unlimited casting\n- Spell levels: 0 (cantrips) to 9th level\n- Ritual casting: Some spells can be cast as rituals (+10 minutes, no spell slot)\n- Spellcasting classes: Wizard (INT), Cleric (WIS), Druid (WIS), Sorcerer (CHA), Warlock (CHA), Bard (CHA), Paladin (CHA), Ranger (WIS)",
+        "fr": "Règles de magie:\n- Jets d'attaque de sort: 1d20 + modificateur d'incantation + bonus de maîtrise\n- DD de sauvegarde: 8 + modificateur d'incantation + bonus de maîtrise\n- Emplacements de sorts: Utilisations limitées par repos long, varient selon la classe et le niveau\n- Concentration: Certains sorts nécessitent la concentration, interrompue par les dégâts (JDS CON DD 10 ou la moitié des dégâts, selon le plus élevé), lancer un autre sort de concentration, ou être neutralisé\n- Sorts mineurs: Sorts de niveau 0, lancers illimités\n- Niveaux de sorts: 0 (mineurs) à niveau 9\n- Incantation rituelle: Certains sorts peuvent être lancés en rituels (+10 minutes, pas d'emplacement)\n- Classes lanceurs: Magicien (INT), Clerc (SAG), Druide (SAG), Ensorceleur (CHA), Occultiste (CHA), Barde (CHA), Paladin (CHA), Rôdeur (SAG)"
+      },
+      "keywords": {
+        "en": ["spell", "magic", "cast", "cantrip", "concentration", "ritual", "wizard", "cleric", "sorcerer", "warlock", "slot", "mana"],
+        "fr": ["sort", "magie", "lancer", "mineur", "concentration", "rituel", "magicien", "clerc", "ensorceleur", "occultiste", "emplacement", "mana"]
+      }
+    },
+
+    "skills": {
+      "id": "skills",
+      "priority": 70,
+      "names": {
+        "en": "Skills & Abilities",
+        "fr": "Compétences & Capacités"
+      },
+      "content": {
+        "en": "Skills (ability in parentheses):\n- Acrobatics (DEX), Animal Handling (WIS), Arcana (INT), Athletics (STR)\n- Deception (CHA), History (INT), Insight (WIS), Intimidation (CHA)\n- Investigation (INT), Medicine (WIS), Nature (INT), Perception (WIS)\n- Performance (CHA), Persuasion (CHA), Religion (INT), Sleight of Hand (DEX)\n- Stealth (DEX), Survival (WIS)\n\nSkill checks: 1d20 + ability modifier + proficiency bonus (if proficient)\nPassive checks: 10 + skill modifier (used for Perception, Insight, etc.)\nExpertise: Double proficiency bonus for specific skills",
+        "fr": "Compétences (caractéristique entre parenthèses):\n- Acrobaties (DEX), Dressage (SAG), Arcanes (INT), Athlétisme (FOR)\n- Tromperie (CHA), Histoire (INT), Perspicacité (SAG), Intimidation (CHA)\n- Investigation (INT), Médecine (SAG), Nature (INT), Perception (SAG)\n- Représentation (CHA), Persuasion (CHA), Religion (INT), Escamotage (DEX)\n- Discrétion (DEX), Survie (SAG)\n\nTests de compétence: 1d20 + modificateur + bonus de maîtrise (si maîtrisé)\nTests passifs: 10 + modificateur de compétence (pour Perception, Perspicacité, etc.)\nExpertise: Bonus de maîtrise doublé pour certaines compétences"
+      },
+      "keywords": {
+        "en": ["skill", "check", "perception", "stealth", "athletics", "investigation", "insight", "persuasion", "deception", "performance"],
+        "fr": ["compétence", "test", "perception", "discrétion", "athlétisme", "investigation", "perspicacité", "persuasion", "tromperie", "représentation"]
+      }
+    },
+
+    "resting": {
+      "id": "resting",
+      "priority": 60,
+      "names": {
+        "en": "Rest & Recovery",
+        "fr": "Repos & Récupération"
+      },
+      "content": {
+        "en": "Rest mechanics:\n- Short Rest: 1 hour minimum, spend Hit Dice to recover HP (roll Hit Die + CON modifier per die spent)\n- Long Rest: 8 hours minimum, recover all HP and half of spent Hit Dice (minimum 1), regain all spell slots\n- Hit Dice: d6 (Wizard, Sorcerer), d8 (most classes), d10 (Fighter, Paladin, Ranger), d12 (Barbarian)\n- Death Saves: At 0 HP, roll 1d20 each turn. 10+: success, below 10: failure. 3 successes = stable, 3 failures = death. Natural 20 = regain 1 HP, Natural 1 = 2 failures",
+        "fr": "Mécaniques de repos:\n- Repos court: 1 heure minimum, dépenser des Dés de Vie pour récupérer PV (lancer DV + modificateur CON par dé dépensé)\n- Repos long: 8 heures minimum, récupérer tous les PV et la moitié des DV dépensés (minimum 1), regagner tous les emplacements de sorts\n- Dés de Vie: d6 (Magicien, Ensorceleur), d8 (plupart des classes), d10 (Guerrier, Paladin, Rôdeur), d12 (Barbare)\n- Jets de Mort: À 0 PV, lancer 1d20 chaque tour. 10+: réussite, moins de 10: échec. 3 réussites = stabilisé, 3 échecs = mort. 20 naturel = regagner 1 PV, 1 naturel = 2 échecs"
+      },
+      "keywords": {
+        "en": ["rest", "short rest", "long rest", "recover", "heal", "HP", "hit points", "death", "dying", "unconscious"],
+        "fr": ["repos", "repos court", "repos long", "récupération", "soin", "PV", "points de vie", "mort", "mourant", "inconscient"]
+      }
+    },
+
+    "exploration": {
+      "id": "exploration",
+      "priority": 50,
+      "names": {
+        "en": "Exploration & Travel",
+        "fr": "Exploration & Voyages"
+      },
+      "content": {
+        "en": "Exploration rules:\n- Travel pace: Slow (2 miles/hour), Normal (3 miles/hour), Fast (4 miles/hour)\n- Vision: Bright light (normal), Dim light (lightly obscured, disadvantage on Perception), Darkness (heavily obscured, blinded)\n- Darkvision: See in darkness as if dim light (typically 60 feet)\n- Hiding: Must be heavily obscured or have cover, contested Stealth vs. Passive Perception\n- Surprise: Surprised creatures can't move or take actions on their first turn, can't take reactions until turn ends\n- Traps: Detected with Perception or Investigation, disarmed with Thieves' Tools (DEX check)",
+        "fr": "Règles d'exploration:\n- Rythme de voyage: Lent (3 km/h), Normal (5 km/h), Rapide (6 km/h)\n- Vision: Lumière vive (normale), Lumière faible (légèrement obscurci, désavantage en Perception), Obscurité (très obscurci, aveuglé)\n- Vision dans le noir: Voir dans l'obscurité comme en lumière faible (typiquement 18 mètres)\n- Se cacher: Doit être très obscurci ou avoir un abri, Discrétion opposée à Perception passive\n- Surprise: Les créatures surprises ne peuvent ni bouger ni agir au premier tour, pas de réaction jusqu'à la fin du tour\n- Pièges: Détectés avec Perception ou Investigation, désarmorcés avec Outils de voleur (test DEX)"
+      },
+      "keywords": {
+        "en": ["travel", "explore", "hidden", "hide", "trap", "darkvision", "vision", "surprise", "search", "light", "darkness"],
+        "fr": ["voyage", "explorer", "caché", "cacher", "piège", "vision dans le noir", "vision", "surprise", "recherche", "lumière", "obscurité"]
+      }
+    }
+  },
+
+  "metadata": {
+    "author": "Community",
+    "source": "D&D 5e SRD",
+    "lastUpdate": "2025-01-15"
+  }
+}

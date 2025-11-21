@@ -35,6 +35,20 @@
       "defaultModel": {
         "name": "Modèle par défaut",
         "hint": "Le modèle à utiliser par défaut (ex: gpt-4, claude-3-sonnet, mistral-large, llama3.2)"
+      },
+      "gameSystem": {
+        "name": "Système de jeu",
+        "hint": "Sélectionnez le système de jeu pour l'intégration automatique des règles (auto-détection recommandée)"
+      },
+      "language": {
+        "name": "Langue des règles",
+        "hint": "Langue utilisée pour les règles de jeu envoyées à l'IA"
+      },
+      "editRules": {
+        "name": "Éditeur de règles",
+        "label": "Éditer les règles",
+        "hint": "Personnaliser les règles de jeu envoyées à l'IA",
+        "button": "Ouvrir l'éditeur"
       }
     },
     "messages": {
