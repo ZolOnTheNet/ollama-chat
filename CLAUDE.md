@@ -4,16 +4,28 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a FoundryVTT v13 module called "**Multi-AI Chat Integration**" (formerly "Ollama Chat Integration") that allows users to interact with multiple AI providers directly from the FoundryVTT chat interface. 
+This is a FoundryVTT v13 module called "**Multi-AI Chat Integration**" (formerly "Ollama Chat Integration") that allows users to interact with multiple AI providers directly from the FoundryVTT chat interface.
 
-**Current Version**: 2.0.0 (Multi-Provider Architecture)
+**Current Version**: 1.1.0 (Multi-Backend Local LLM Support)
 **Status**: Production Ready with Advanced Features
 
 ### Supported AI Providers
-- **Ollama** (local via Python proxy) - Local models like Llama, Mistral, CodeLlama
-- **OpenAI** (ChatGPT) - GPT-3.5, GPT-4, GPT-4o via direct HTTPS API
-- **Anthropic** (Claude) - Claude 3 Sonnet, Opus, Haiku via direct HTTPS API
-- **Mistral AI** - Mistral Large, Medium, Small via direct HTTPS API
+
+**Local Backends** (via Python proxy v1.1.0):
+- **Ollama** - Local models (Llama, Mistral, CodeLlama) with full model management commands
+- **LM Studio** - User-friendly local LLM with OpenAI-compatible API (pass-through)
+- **LocalAI** - Drop-in OpenAI replacement (pass-through)
+- **vLLM** - High-performance inference engine (pass-through)
+- **Text-Generation-WebUI** - Oobabooga WebUI with OpenAI extension (pass-through)
+- **Jan** - Desktop local LLM app (pass-through)
+- **Llamafile** - Single-file LLM executables (pass-through)
+- **llama.cpp** - Efficient C++ implementation via llama-server (pass-through)
+- **GPT4All** - Easy-to-use local LLM platform (pass-through)
+
+**Cloud Services** (direct HTTPS API):
+- **OpenAI** (ChatGPT) - GPT-3.5, GPT-4, GPT-4o
+- **Anthropic** (Claude) - Claude 3 Sonnet, Opus, Haiku
+- **Mistral AI** - Mistral Large, Medium, Small
 - **Custom API** endpoints - Configurable for other OpenAI-compatible services
 
 ### Major Features Implemented
@@ -48,26 +60,43 @@ This is a FoundryVTT v13 module called "**Multi-AI Chat Integration**" (formerly
 - **Event-Driven Architecture**: Hooks system for startup, ready, chat message handling, and status monitoring
 - **Connectivity Testing**: Proactive diagnostic system with real-time provider availability checking
 
-### Multi-Provider Architecture
+### Multi-Backend Architecture (v1.1.0)
 
-The module now supports multiple AI providers with different connection patterns:
+The module supports multiple AI providers with two distinct connection patterns:
 
-#### Ollama (Local with Proxy)
-**IMPORTANT**: For Ollama, the Python proxy is **required**. The `local_todo/` directory contains the working proxy.
+#### Local Backends (via Python Proxy v1.1)
+**IMPORTANT**: For ALL local backends, the Python proxy is **required**. Located in `proxy/ollama-proxy.py`.
 
-The Python HTTP proxy (`local_todo/ollama-proxy.py`) provides:
-- Translation between OpenAI-compatible API format and Ollama's native API
-- CORS handling for browser-based requests to local Ollama server
+The Python HTTP proxy (`proxy/ollama-proxy.py`) provides two modes:
+
+**Translation Mode** (Ollama only):
+- Translates between OpenAI-compatible API format and Ollama's native API
+- Converts `/v1/chat/completions` ↔ `/api/chat`
+- Converts `/v1/models` ↔ `/api/tags`
+- CORS handling for browser-based requests
 - Automatic Ollama server startup and monitoring
-- Standardized endpoints for consistency
+- Supports Ollama-specific commands (`:pull`, `:rm`, `:list`, etc.)
 
-**Setup Requirement**: Start `ollama-proxy.py` before using Ollama with the FoundryVTT module.
+**Pass-Through Mode** (All other local backends):
+- Direct relay of OpenAI-compatible API requests
+- No format translation needed
+- CORS handling only
+- Backends: LM Studio, LocalAI, vLLM, Text-Generation-WebUI, Jan, Llamafile, llama.cpp, GPT4All
 
-#### External APIs (OpenAI, Claude, Mistral)
-These providers connect directly via their respective APIs:
-- **OpenAI**: Uses standard OpenAI API format with Bearer token authentication
-- **Anthropic**: Uses Claude API format with x-api-key header
-- **Mistral**: Uses OpenAI-compatible format with Bearer token
+**Usage**:
+```bash
+python proxy/ollama-proxy.py [port] [backend]
+python proxy/ollama-proxy.py 3100 lmstudio
+python proxy/ollama-proxy.py -h  # Show all backends
+```
+
+**Setup Requirement**: Start backend service + proxy before using with FoundryVTT module.
+
+#### Cloud Services (Direct HTTPS API)
+These providers connect directly without proxy:
+- **OpenAI**: Standard OpenAI API format with Bearer token authentication
+- **Anthropic**: Claude API format with x-api-key header
+- **Mistral**: OpenAI-compatible format with Bearer token
 - **Custom**: Configurable API endpoint with flexible authentication
 
 **Setup Requirement**: API keys must be configured in FoundryVTT module settings.
@@ -77,12 +106,19 @@ These providers connect directly via their respective APIs:
 ### Configuration Steps
 
 #### For Ollama (Local)
-1. **Start Ollama Proxy** (REQUIRED): `python local_todo/ollama-proxy.py [port]` (default port 3100)
-2. **Debug Mode**: `python local_todo/ollama-proxy.py -debug [port]`
+1. **Start Ollama Proxy** (REQUIRED): `python proxy/ollama-proxy.py [port] ollama` (default port 3100)
+2. **Debug Mode**: `python proxy/ollama-proxy.py -debug [port] ollama`
 3. **Test Connection**: `curl http://localhost:3100/v1/models`
 4. **Configure Module**: Set AI Provider to "Ollama (Local)" in FoundryVTT module settings
 
-#### For External APIs (OpenAI, Claude, Mistral)
+#### For Other Local Backends (LM Studio, LocalAI, etc.)
+1. **Start Backend Service**: Launch your chosen backend (e.g., LM Studio on default port)
+2. **Start Proxy**: `python proxy/ollama-proxy.py 3100 lmstudio` (or your backend choice)
+3. **Debug Mode**: `python proxy/ollama-proxy.py -debug 3100 lmstudio`
+4. **Test Connection**: `curl http://localhost:3100/v1/models`
+5. **Configure Module**: Set AI Provider to your backend in FoundryVTT module settings
+
+#### For Cloud APIs (OpenAI, Claude, Mistral)
 1. **Obtain API Key**: Get your API key from your chosen provider
 2. **Configure Module**: In FoundryVTT module settings:
    - Set AI Provider to your chosen service
@@ -179,13 +215,14 @@ The module registers these FoundryVTT settings (updated for multi-provider):
 - **Mistral**: `https://api.mistral.ai/v1/chat/completions` (OpenAI-compatible)
 - **Custom**: User-configurable endpoint with flexible request format
 
-### Development Files in local_todo/
-The `local_todo/` directory contains:
-- **ollama-proxy.py**: The current working Python proxy (REQUIRED for Ollama operation)
-- Browser extensions for Chrome and Firefox (experimental CORS alternatives)
-- Various development experiments and prototypes
+### Proxy Directory (proxy/)
+The `proxy/` directory contains:
+- **ollama-proxy.py v1.1.0**: The multi-backend Python proxy (REQUIRED for ALL local backends)
+  - Supports 9 local backends via pass-through or translation mode
+  - Run with `python proxy/ollama-proxy.py [port] [backend]`
+  - Use `-h` flag to see all available backends and options
 
-**Important**: Only `ollama-proxy.py` is needed for Ollama. External providers (OpenAI, Claude, Mistral) connect directly without proxy.
+**Important**: The proxy is required for ALL local backends (Ollama, LM Studio, LocalAI, etc.). Cloud providers (OpenAI, Claude, Mistral) connect directly without proxy.
 
 ### Styling Classes
 - `.ollama-response`: AI response messages with blue gradient (all providers)

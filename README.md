@@ -1,7 +1,7 @@
 # Multi-AI Chat Integration for FoundryVTT
 
 ![FoundryVTT](https://img.shields.io/badge/FoundryVTT-13%2B-green)
-![Version](https://img.shields.io/badge/Version-1.0.0-blue)
+![Version](https://img.shields.io/badge/Version-1.1.0-blue)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
 *[English](#english) | [Français](#français)*
@@ -15,12 +15,24 @@
 
 **Multi-AI Chat Integration** is a powerful FoundryVTT v13+ module that brings the power of artificial intelligence directly into your tabletop RPG sessions. Chat with AI assistants, get instant rule clarifications, generate creative content, manage NPCs, and enhance your game master experience with intelligent automation—all from the FoundryVTT chat interface.
 
-This module supports multiple AI providers, allowing you to choose between local AI models (via Ollama) or cloud-based services (OpenAI, Claude, Mistral), giving you complete flexibility and control over your AI integration.
+This module supports multiple AI providers, allowing you to choose between **9 local AI backends** (Ollama, LM Studio, LocalAI, vLLM, and more) or cloud-based services (OpenAI, Claude, Mistral), giving you complete flexibility and control over your AI integration.
 
 ### ✨ Key Features
 
 #### 🤖 **Multi-Provider AI Support**
-- **Ollama (Local)** - Run AI models locally on your machine (Llama, Mistral, CodeLlama, etc.)
+
+**Local Backends** (Privacy-focused, no API keys needed):
+- **Ollama** - Run AI models locally (Llama, Mistral, CodeLlama, etc.) with full model management
+- **LM Studio** - User-friendly local LLM interface with OpenAI-compatible API
+- **LocalAI** - Drop-in replacement for OpenAI API with local models
+- **vLLM** - High-performance inference engine for production deployments
+- **Text-Generation-WebUI** - Oobabooga's popular WebUI with OpenAI extension
+- **Jan** - Desktop app for running local LLMs
+- **Llamafile** - Single-file LLM executables
+- **llama.cpp** - Efficient C++ implementation via llama-server
+- **GPT4All** - Easy-to-use local LLM platform
+
+**Cloud Services** (Requires API keys):
 - **OpenAI (ChatGPT)** - Access GPT-3.5, GPT-4, GPT-4o via official API
 - **Anthropic (Claude)** - Use Claude 3 Sonnet, Opus, and Haiku models
 - **Mistral AI** - Connect to Mistral Large, Medium, and Small models
@@ -71,28 +83,46 @@ This module supports multiple AI providers, allowing you to choose between local
 #### Option 1: Ollama (Local AI - Free & Private)
 1. **Install Ollama** on your machine: [https://ollama.ai](https://ollama.ai)
 2. **Pull a model**: `ollama pull llama3.2` (or your preferred model)
-3. **Start the Python proxy**: `python local_todo/ollama-proxy.py` (included with module)
+3. **Start the Python proxy**: `python proxy/ollama-proxy.py` (included with module)
 4. **Configure in FoundryVTT**:
    - Open module settings
    - AI Provider: `Ollama (Local)`
    - Server URL: `http://localhost:3100`
    - Default Model: `llama3.2`
 
-#### Option 2: OpenAI (ChatGPT)
+#### Option 2: Other Local Backends (LM Studio, LocalAI, vLLM, etc.)
+**Version 1.1+ supports 9 local backends via the unified proxy!**
+
+1. **Start your chosen backend** (e.g., LM Studio on port 1234, LocalAI on port 8080)
+2. **Start the Python proxy** with backend selection:
+   ```bash
+   python proxy/ollama-proxy.py 3100 lmstudio   # For LM Studio
+   python proxy/ollama-proxy.py 3100 localai    # For LocalAI
+   python proxy/ollama-proxy.py 3100 vllm       # For vLLM
+   # See proxy/ollama-proxy.py -h for all backends
+   ```
+3. **Configure in FoundryVTT**:
+   - AI Provider: Select your backend (e.g., `LM Studio`)
+   - Server URL: `http://localhost:3100`
+   - Default Model: Your model name
+
+**Supported backends:** `lmstudio`, `localai`, `vllm`, `textgen`, `jan`, `llamafile`, `llamacpp`, `gpt4all`
+
+#### Option 3: OpenAI (ChatGPT)
 1. **Get API key**: [https://platform.openai.com/api-keys](https://platform.openai.com/api-keys)
 2. **Configure in FoundryVTT**:
    - AI Provider: `OpenAI (ChatGPT)`
    - API Key: Your OpenAI key
    - Default Model: `gpt-4` or `gpt-3.5-turbo`
 
-#### Option 3: Anthropic (Claude)
+#### Option 4: Anthropic (Claude)
 1. **Get API key**: [https://console.anthropic.com/](https://console.anthropic.com/)
 2. **Configure in FoundryVTT**:
    - AI Provider: `Anthropic (Claude)`
    - API Key: Your Anthropic key
    - Default Model: `claude-3-sonnet-20240229`
 
-#### Option 4: Mistral AI
+#### Option 5: Mistral AI
 1. **Get API key**: [https://console.mistral.ai/](https://console.mistral.ai/)
 2. **Configure in FoundryVTT**:
    - AI Provider: `Mistral AI`

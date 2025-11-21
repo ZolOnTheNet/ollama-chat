@@ -21,32 +21,54 @@ ollama-chat/
 └── .gitignore              # Fichiers ignorés par git
 ```
 
-### 2. Proxy Python (`proxy/ollama-proxy.py`)
-Serveur proxy standalone pour résoudre les problèmes CORS entre FoundryVTT et Ollama local.
+### 2. Proxy Python (`proxy/ollama-proxy.py v1.1.0`)
+Serveur proxy multi-backend standalone pour résoudre les problèmes CORS et fournir un point d'accès unifié pour 9 backends locaux différents.
 
 ## 🔧 Architecture technique
 
-### Architecture Multi-Fournisseurs
+### Architecture Multi-Backend (v1.1.0)
 
-#### Pour Ollama (Local)
-- **Problème CORS** : FoundryVTT (localhost:30000) ne peut pas accéder directement à Ollama (localhost:11434)
-- **Solution** : Proxy Python sur localhost:3100 qui traduit les requêtes
-- **Flux de données** :
+#### Pour Backends Locaux (Ollama, LM Studio, LocalAI, etc.)
+- **Problème CORS** : FoundryVTT ne peut pas accéder directement aux serveurs locaux
+- **Solution** : Proxy Python unifié sur localhost:3100 avec deux modes
+
+**Mode Traduction** (Ollama uniquement):
 ```
 FoundryVTT → Proxy Python (port 3100) → Ollama (port 11434)
                ↓
        Traduction API OpenAI ↔ Ollama
 ```
 
-#### Pour APIs Externes (OpenAI, Claude, Mistral)
-- **Connexion directe** : FoundryVTT → HTTPS API
+**Mode Pass-Through** (LM Studio, LocalAI, vLLM, etc.):
+```
+FoundryVTT → Proxy Python (port 3100) → Backend Local
+               ↓
+         Relay transparent (API OpenAI)
+```
+
+**Usage**: `python proxy/ollama-proxy.py 3100 [backend]`
+
+#### Pour APIs Cloud (OpenAI, Claude, Mistral)
+- **Connexion directe** : FoundryVTT → HTTPS API (pas de proxy)
 - **Authentification** : Headers API key (Bearer token ou x-api-key)
 - **Format** : APIs OpenAI-compatible ou format natif (Claude)
 
 ## 🎮 Fonctionnalités implémentées
 
-### Fournisseurs IA supportés
-- **Ollama (Local)** - Modèles locaux via proxy Python
+### Fournisseurs IA supportés (v1.1.0)
+
+**Backends Locaux** (via proxy Python v1.1):
+- **Ollama** - Modèles locaux (Llama, Mistral, etc.) avec gestion des modèles
+- **LM Studio** - Interface locale conviviale avec API OpenAI
+- **LocalAI** - Remplacement local de l'API OpenAI
+- **vLLM** - Moteur d'inférence haute performance
+- **Text-Generation-WebUI** - WebUI Oobabooga avec extension OpenAI
+- **Jan** - Application desktop pour LLM locaux
+- **Llamafile** - Exécutables LLM en fichier unique
+- **llama.cpp** - Implémentation C++ efficace via llama-server
+- **GPT4All** - Plateforme locale facile à utiliser
+
+**Services Cloud** (connexion directe):
 - **OpenAI (ChatGPT)** - GPT-3.5, GPT-4, GPT-4o
 - **Anthropic (Claude)** - Claude 3 Sonnet, Opus, Haiku
 - **Mistral AI** - Mistral Large, Medium, Small
@@ -80,7 +102,9 @@ FoundryVTT → Proxy Python (port 3100) → Ollama (port 11434)
 - **`/ia -conv print`** - Afficher conversation courante
 - **`/ia -conv print [nom]`** - Afficher conversation sauvegardée
 
-### Commandes Ollama directes (uniquement avec provider Ollama)
+### Commandes de gestion des modèles (`:` - Ollama uniquement)
+⚠️ **Important**: Ces commandes ne fonctionnent qu'avec Ollama. Pour les autres backends (LM Studio, LocalAI, etc.), gérez les modèles via leur interface native.
+
 - **`/ia :list`** - Liste des modèles locaux (API Ollama)
 - **`/ia :pull [modèle]`** - Télécharger un modèle
 - **`/ia :create [nom] [modelfile]`** - Créer un modèle personnalisé

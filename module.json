@@ -1,8 +1,8 @@
 {
   "id": "ollama-chat",
-  "title": "Ollama Chat Integration",
-  "description": "Permet d'interagir avec un serveur Ollama local via le chat de FoundryVTT",
-  "version": "1.0.0",
+  "title": "Multi-AI Chat Integration",
+  "description": "Connectez FoundryVTT à plusieurs backends LLM locaux (Ollama, LM Studio, LocalAI, vLLM, etc.) ou cloud (OpenAI, Claude, Mistral)",
+  "version": "1.1.0",
   "compatibility": {
     "minimum": "13",
     "verified": "13"
